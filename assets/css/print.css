@@ -1,0 +1,75 @@
+/* Print: a clean two-page datasheet. Interactive figures, the scope and the console are dropped,
+   along with text that only repeats what the summary and tables already say. */
+@page { size: letter; margin: 9mm 10mm; }
+:root, :root[data-theme="dark"] {
+  --desk: #fff; --paper: #fff; --fill: #f2f2f2; --ink: #000; --ink-2: #222; --ink-3: #444; --rule: #000; --hair: #bbb;
+  --accent: #000; --accent-ink: #fff; --trace1: #000; --trace2: #000; color-scheme: light;
+}
+html { font-size: 7.4pt; }
+body { background: #fff; line-height: 1.28; }
+.masthead, .scope, .skip, .term, .fig, .cta, .titleblock__side, #block, #description, .chips, .app__no, .app__links .nolink,
+.sectionlede, .spec th:last-child, .spec:not(.spec--kv) td:last-child, #orderTable, #orderTable + .spec, .order__kicker, #support .tablewrap + .tablewrap,
+.rev__row--planned, .print-dup, .rev .bullets, .colophon p:nth-child(1), .colophon p:nth-child(2), .colophon a, noscript { display: none !important; }
+main, .colophon { width: 100%; border: 0 !important; }
+a { text-decoration: none; color: #000; }
+h2, h3, caption { break-after: avoid; }
+li, tr { break-inside: avoid; }
+
+.sheet { padding: 4pt 0 0; border-top: 1.25pt solid #000; margin-top: 5pt; }
+h2 { font-size: 11pt; margin-bottom: 2pt; }
+h3, .app h3, .rev h3 { font-size: 8.8pt; }
+
+/* title block */
+.titleblock { border-top: 0; margin-top: 0; padding-top: 0; }
+.titleblock__head { display: block; }
+.docline { margin-bottom: 3pt; font-size: 6.6pt; }
+h1 { font-size: 27pt; line-height: 1; }
+.lede { font-size: 10.5pt; margin-top: 2pt; max-width: none; }
+.titleblock__id::after { content: "a.jassim@mail.utoronto.ca  /  linkedin.com/in/abubaker-jassim  /  github.com/AbubakerJassim"; display: block; font: 400 7.6pt var(--f-mono); margin-top: 3pt; }
+.frontpage { display: block; margin-top: 5pt; border-top-width: 1pt; }
+.frontpage__col, .frontpage__col:first-child, .frontpage__col + .frontpage__col { padding: 4pt 0 0; border: 0; }
+.frontpage h2 { font-size: 10pt; }
+.features { columns: 2; column-gap: 16pt; }
+.features li { padding-block: 1.2pt; border: 0; }
+.features li::before { top: calc(1.2pt + .5em); }
+.roles { display: flex; flex-wrap: wrap; gap: 0 14pt; }
+.roles + .note { margin-top: 1pt; }
+
+/* tables */
+.spec { font-size: 7pt; }
+.spec th, .spec td { padding: 1pt 4pt; }
+.spec caption { font-size: 9pt; padding-bottom: 2pt; }
+.spec__group { display: none; }
+.spec--kv th { width: 15em; padding-top: 2pt; font-size: 6.4pt; white-space: nowrap; }
+.tablewrap + .tablewrap, .tablewrap .spec + .spec { margin-top: 5pt; }
+
+/* applications and other designs: two-up grid (rows break cleanly across pages) */
+#applications, .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 13pt; }
+#history .rev { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 13pt; }
+#applications h2, #applications .app:last-of-type { grid-column: 1 / -1; }
+.app, .app:first-of-type { display: block; padding: 3pt 0; border-top: .5pt solid #999; }
+.app:target, .more__item:target { box-shadow: none; padding-left: 0; }
+.app__meta, .rev__org { margin-top: 1pt; font-size: 6.6pt; }
+.bullets { margin-top: 1.5pt; }
+.bullets li { padding-block: .5pt; font-size: 7.2pt; line-height: 1.26; }
+.app__links { margin-top: 1.5pt; font-size: 6.6pt; }
+.app__links a::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere; }
+.more { border-top-width: 1pt; }
+.more .more__item { padding: 2.5pt 0 !important; border: 0 !important; break-inside: avoid; }
+.more .more__item:first-child { grid-column: auto; }
+.more__item p { font-size: 7.2pt; margin-top: 1.5pt; }
+.more__sub { font-size: 6.6pt; }
+
+/* revision history */
+.rev { border-top-width: 1pt; }
+.rev__row, .rev__row:last-child { display: block; padding: 2pt 0; border: 0; break-inside: avoid; }
+.rev__id { margin-bottom: 1.5pt; gap: 6pt; }
+.rev__letter { min-width: 13pt; height: 13pt; font-size: 7.5pt; border-width: .75pt; }
+.rev__date { font-size: 7pt; }
+
+/* contact */
+.order { display: block; padding-top: 3pt; border-top-width: 1pt; }
+.order__email { font-size: 12pt; margin: 0; }
+.order__contact::after { content: "Available May 2027. Authorized to work in Canada. Open to relocation."; display: block; margin-top: 2pt; }
+.colophon { border-top: 1pt solid #000; border-bottom: 0; margin: 5pt 0 0; }
+.colophon__inner { padding: 3pt 0 0; font-size: 6.4pt; gap: 1pt; max-width: none; }
