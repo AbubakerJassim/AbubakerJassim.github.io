@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404: no signal | AJ-2027</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<style>
+  /* Self-contained on purpose: GitHub Pages serves this file at any missing path, so it cannot rely on relative assets. */
+  :root { --paper: #fbfaf6; --ink: #16150f; --ink2: #45433b; --accent: #c2300b; --grid: #d6d1c3; --focus: #0b5fd9; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #0c0f0d; --ink: #e4eae3; --ink2: #b4beb5; --accent: #46f09a; --grid: #1c2620; --focus: #ffd166; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--paper); color: var(--ink); font: 16px/1.5 "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; padding: 24px; }
+  main { width: min(100%, 620px); border: 2px solid var(--ink); }
+  .bar { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--ink); color: var(--paper); font: 600 12px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+  svg { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--ink); }
+  .body { padding: 20px 20px 24px; }
+  h1 { margin: 0; font: 700 clamp(2.4rem, 9vw, 4rem)/.95 "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif; text-transform: uppercase; }
+  p { margin: 12px 0 0; color: var(--ink2); }
+  a.btn { display: inline-block; margin-top: 18px; padding: 10px 16px; background: var(--accent); color: var(--paper); font: 600 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-decoration: none; border: 2px solid var(--accent); }
+  a.btn:hover { background: var(--ink); border-color: var(--ink); }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><span>AJ-2027</span><span>Error 404</span></div>
+  <svg viewBox="0 0 600 160" role="img" aria-label="An oscilloscope screen showing a flat line: no signal.">
+    <g stroke="var(--grid)" stroke-width="1">
+      <path d="M0 40H600M0 80H600M0 120H600M75 0V160M150 0V160M225 0V160M300 0V160M375 0V160M450 0V160M525 0V160"/>
+    </g>
+    <path d="M0 80H250l8-30 10 62 9-44 6 12H600" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+  <div class="body">
+    <h1>No signal</h1>
+    <p>Nothing is connected to this address. The probe may have slipped: check the link, or go back to the datasheet.</p>
+    <a class="btn" id="home" href="./">Back to the datasheet</a>
+  </div>
+</main>
+<script>
+  /* On a GitHub Pages project site the home page lives at /<repository>/, whatever path was requested. */
+  (function () {
+    var first = location.pathname.split('/')[1] || '';
+    var project = /\.github\.io$/.test(location.hostname) && first && first.indexOf('.') === -1;
+    document.getElementById('home').setAttribute('href', project ? '/' + first + '/' : '/');
+    if (location.protocol === 'file:') document.getElementById('home').setAttribute('href', 'index.html');
+  })();
+</script>
+</body>
+</html>

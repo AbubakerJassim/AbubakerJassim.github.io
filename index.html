@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abubaker Jassim | Computer Engineer (AJ-2027 datasheet)</title>
+<meta name="description" content="Abubaker Jassim: final-year Computer Engineering student at the University of Toronto (AI Engineering minor, graduating May 2027). 15-month Machine Vision Systems Engineer internship at Zebra Technologies. Embedded firmware, systems C/C++, machine learning and full-stack projects, presented as a live datasheet.">
+<meta name="author" content="Abubaker Jassim">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Abubaker Jassim | Computer Engineer (AJ-2027 datasheet)">
+<meta property="og:description" content="Final-year Computer Engineering at the University of Toronto, AI Engineering minor. Embedded, systems, ML and full-stack work, presented as a live datasheet with a working lab bench.">
+<meta property="og:image" content="https://abubakerjassim.github.io/assets/img/og.png">
+<meta property="og:url" content="https://abubakerjassim.github.io/">
+<link rel="canonical" href="https://abubakerjassim.github.io/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Datasheet title block for AJ-2027: Abubaker Jassim, computer engineer, with an oscilloscope trace.">
+<meta property="profile:first_name" content="Abubaker">
+<meta property="profile:last_name" content="Jassim">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abubaker Jassim | Computer Engineer (AJ-2027 datasheet)">
+<meta name="twitter:description" content="Embedded, systems, ML and full-stack work, presented as a live datasheet with a working lab bench.">
+<meta name="twitter:image" content="https://abubakerjassim.github.io/assets/img/og.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/figures.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
+<script>
+/* Set the theme before first paint: saved choice, else the OS preference. Storage may be blocked (file://, private mode). */
+(function () {
+  var t = null;
+  try { t = window.localStorage.getItem('aj-theme'); } catch (e) { /* in-memory only */ }
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.classList.add('js');
+  /* Preload the two fonts used above the fold. Skipped on file://, where a CORS-mode preload is refused. */
+  if (location.protocol !== 'file:') {
+    ['plex-cond-700', 'plex-sans-400', 'plex-sans-600', 'plex-mono-400'].forEach(function (name) {
+      var link = document.createElement('link');
+      link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = 'anonymous';
+      link.href = 'assets/fonts/' + name + '.woff2';
+      document.head.appendChild(link);
+    });
+  }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Abubaker Jassim",
+  "givenName": "Abubaker",
+  "familyName": "Jassim",
+  "jobTitle": "Computer Engineering student",
+  "description": "Final-year Computer Engineering student at the University of Toronto with a minor in Artificial Intelligence Engineering, graduating May 2027. Former Machine Vision Systems Engineer Intern at Zebra Technologies.",
+  "email": "mailto:a.jassim@mail.utoronto.ca",
+  "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Toronto", "sameAs": "https://www.utoronto.ca/" },
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "B.A.Sc. in Computer Engineering, Minor in Artificial Intelligence Engineering + PEY Co-op (expected May 2027)",
+    "credentialCategory": "degree"
+  },
+  "knowsAbout": ["Embedded systems", "Firmware", "FPGA", "STM32", "C", "C++", "Python", "Verilog", "Machine learning", "PyTorch", "Hardware validation", "Operating systems", "Computer networks", "FastAPI", "React", "SQL"],
+  "sameAs": ["https://www.linkedin.com/in/abubaker-jassim/", "https://github.com/AbubakerJassim"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead" id="top">
+  <div class="docbar">
+    <a class="brand" href="#top" aria-label="AJ-2027, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M9 6h14v20H9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h6M3 16h6M3 22h6M23 10h6M23 16h6M23 22h6" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="10" r="1.6" fill="currentColor"/></svg>
+      <span class="brand__pn">AJ-2027</span>
+    </a>
+    <nav class="docnav" id="docnav" aria-label="Sections">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#block">Block diagram</a></li>
+        <li><a href="#specs">Specifications</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#support">Skills</a></li>
+        <li><a href="#ordering">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="docbar__tools">
+      <button class="tool tool--menu" id="navToggle" type="button" aria-expanded="false" aria-controls="docnav">Contents</button>
+      <button class="tool" id="termOpen" type="button" aria-haspopup="dialog" aria-keyshortcuts="/" title="Open the console (press /)"><kbd>/</kbd><span class="tool__txt">Console</span></button>
+      <button class="tool" id="themeToggle" type="button" aria-pressed="false" title="Switch between the printed datasheet and the lab at night"><span class="tool__swatch" aria-hidden="true"></span><span class="tool__txt" id="themeLabel">Dark</span></button>
+      <a class="tool tool--solid" href="assets/Abubaker_Jassim_Resume.pdf" target="_blank" rel="noopener">Resume<span class="tool__txt">&nbsp;PDF</span></a>
+    </div>
+  </div>
+</header>
+
+<aside class="scope" id="scope" aria-label="Live oscilloscope">
+    <div class="scope__screen">
+      <canvas id="scopeCanvas" role="img" aria-label="Oscilloscope display. Channel 1 is a sine wave whose frequency and amplitude follow your pointer. Channel 2 is a pulse train whose duty cycle equals how far down the page you have scrolled."></canvas>
+    </div>
+    <div class="scope__panel">
+      <div class="knob" role="group" aria-label="Timebase">
+        <span class="knob__label">Time/div</span>
+        <button type="button" class="knob__btn" data-scope="time-down" aria-label="Shorter time per division">&minus;</button>
+        <output class="knob__val" id="scopeTime" aria-live="polite">200 µs</output>
+        <button type="button" class="knob__btn" data-scope="time-up" aria-label="Longer time per division">+</button>
+      </div>
+      <div class="knob" role="group" aria-label="Vertical scale">
+        <span class="knob__label">Volts/div</span>
+        <button type="button" class="knob__btn" data-scope="volt-down" aria-label="Fewer volts per division">&minus;</button>
+        <output class="knob__val" id="scopeVolt" aria-live="polite">2 V</output>
+        <button type="button" class="knob__btn" data-scope="volt-up" aria-label="More volts per division">+</button>
+      </div>
+      <button type="button" class="knob__run" id="scopeRun" data-on="true" aria-label="Oscilloscope running. Press to stop.">Run</button>
+      <dl class="scope__meas" aria-label="Measurements">
+        <div><dt><span class="ch ch--1" aria-hidden="true"></span>CH1 pointer</dt><dd id="scopeM1" data-sim>1.50 kHz · 3.0 Vpp</dd></div>
+        <div><dt><span class="ch ch--2" aria-hidden="true"></span>CH2 scroll</dt><dd id="scopeM2" data-sim>duty 0%</dd></div>
+      </dl>
+    </div>
+</aside>
+
+<main id="main">
+
+  <!-- ============ TITLE BLOCK ============ -->
+  <section class="sheet titleblock" id="title" aria-labelledby="name">
+    <div class="titleblock__head">
+      <div class="titleblock__id">
+        <p class="docline"><span>AJ-2027</span><span>Rev D</span><span>December 2026</span><span>Toronto, Canada</span></p>
+        <h1 id="name">Abubaker Jassim</h1>
+        <p class="lede">AJ-2027 Computer Engineer With Embedded, Systems, Machine-Learning and Full-Stack Capability</p>
+        <ul class="cta" aria-label="Primary links">
+          <li><a class="btn btn--solid" href="assets/Abubaker_Jassim_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a></li>
+          <li><a class="btn" href="mailto:a.jassim@mail.utoronto.ca">a.jassim@mail.utoronto.ca</a></li>
+          <li><a class="btn" href="https://www.linkedin.com/in/abubaker-jassim/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="btn" href="https://github.com/AbubakerJassim" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="titleblock__side">
+      <dl class="statusblock">
+        <div><dt>Status</dt><dd>Available May 2027</dd></div>
+        <div><dt>Type</dt><dd>New-grad full-time, or Summer 2027 internship</dd></div>
+        <div><dt>Location</dt><dd>Toronto, ON, Canada. Open to relocation</dd></div>
+      </dl>
+      <figure class="pinout">
+        <svg viewBox="0 0 380 236" role="group" aria-labelledby="pinoutTitle">
+          <title id="pinoutTitle">AJ-2027 package drawing, top view. Each pin is a link.</title>
+          <g class="pinout__body">
+            <rect x="118" y="20" width="144" height="196" rx="4"/>
+            <path d="M176 20a14 14 0 0 0 28 0" class="pinout__notch"/>
+            <circle cx="134" cy="40" r="4" class="pinout__dot"/>
+            <text x="190" y="108" class="pinout__pn" text-anchor="middle">AJ-2027</text>
+            <text x="190" y="130" class="pinout__sub" text-anchor="middle">COMPUTER ENGINEER</text>
+            <text x="190" y="147" class="pinout__sub" text-anchor="middle">U OF T · MAY 2027</text>
+          </g>
+          <a href="mailto:a.jassim@mail.utoronto.ca" class="pin"><rect x="92" y="38" width="26" height="14"/><text x="105" y="49" class="pin__n" text-anchor="middle">1</text><text x="84" y="50" class="pin__l" text-anchor="end">EMAIL</text></a>
+          <a href="https://www.linkedin.com/in/abubaker-jassim/" target="_blank" rel="noopener" class="pin"><rect x="92" y="86" width="26" height="14"/><text x="105" y="97" class="pin__n" text-anchor="middle">2</text><text x="84" y="98" class="pin__l" text-anchor="end">LINKEDIN</text></a>
+          <a href="https://github.com/AbubakerJassim" target="_blank" rel="noopener" class="pin"><rect x="92" y="134" width="26" height="14"/><text x="105" y="145" class="pin__n" text-anchor="middle">3</text><text x="84" y="146" class="pin__l" text-anchor="end">GITHUB</text></a>
+          <a href="assets/Abubaker_Jassim_Resume.pdf" target="_blank" rel="noopener" class="pin"><rect x="92" y="182" width="26" height="14"/><text x="105" y="193" class="pin__n" text-anchor="middle">4</text><text x="84" y="194" class="pin__l" text-anchor="end">RESUME</text></a>
+          <a href="#applications" class="pin"><rect x="262" y="182" width="26" height="14"/><text x="275" y="193" class="pin__n" text-anchor="middle">5</text><text x="296" y="194" class="pin__l">PROJECTS</text></a>
+          <a href="#specs" class="pin"><rect x="262" y="134" width="26" height="14"/><text x="275" y="145" class="pin__n" text-anchor="middle">6</text><text x="296" y="146" class="pin__l">SPECS</text></a>
+          <a href="#history" class="pin"><rect x="262" y="86" width="26" height="14"/><text x="275" y="97" class="pin__n" text-anchor="middle">7</text><text x="296" y="98" class="pin__l">HISTORY</text></a>
+          <a href="#ordering" class="pin"><rect x="262" y="38" width="26" height="14"/><text x="275" y="49" class="pin__n" text-anchor="middle">8</text><text x="296" y="50" class="pin__l">CONTACT</text></a>
+        </svg>
+        <figcaption>Figure 1. Package, top view. Every pin is a link.</figcaption>
+      </figure>
+      </div>
+    </div>
+
+    <div class="frontpage">
+      <section class="frontpage__col" id="features" aria-labelledby="h-features">
+        <h2 id="h-features"><span class="secno">1</span>Features</h2>
+        <ul class="features">
+          <li>Final-year <strong>B.A.Sc. in Computer Engineering</strong>, University of Toronto, with a minor in Artificial Intelligence Engineering; graduating <strong>May 2027</strong></li>
+          <li><strong>15-month co-op at Zebra Technologies</strong> as a Machine Vision Systems Engineer Intern (June 2025 to Aug 2026)</li>
+          <li>Validated a 150 V camera lens driver to within <strong>0.325%</strong> across 25&ndash;45 °C; a 1:10 divider design improved measurement fidelity <strong>10×</strong></li>
+          <li>Ranked <strong>4th of 125</strong> in the Ground Truth Hackathon (InstaLILY × Google DeepMind), individual entry</li>
+          <li>Cut a 297-intersection travel-time matrix from <strong>39 minutes to 30 seconds</strong> in C++ (3-person team)</li>
+          <li>Trained a PyTorch ResNet-152 classifier to <strong>82.3% accuracy</strong> on 38,788 retinal images (4-person team)</li>
+          <li>FPGA game in C on a Nios II soft processor: <strong>30+ FPS</strong>, input latency <strong>under 5 ms</strong> (2-person team)</li>
+          <li>Available <strong>May 2027</strong>; authorized to work in Canada; open to relocation</li>
+        </ul>
+      </section>
+
+      <div class="frontpage__col">
+        <section id="roles" aria-labelledby="h-roles">
+          <h2 id="h-roles"><span class="secno">2</span>Applications</h2>
+          <ul class="roles">
+            <li>Embedded and firmware engineering</li>
+            <li>Hardware validation and test</li>
+            <li>Software engineering: systems, backend, full-stack</li>
+            <li>Machine learning engineering</li>
+          </ul>
+          <p class="note">Seeking new-grad full-time roles (start May to September 2027) and Summer 2027 internships.</p>
+        </section>
+        <section id="description" aria-labelledby="h-desc">
+          <h2 id="h-desc"><span class="secno">3</span>Description</h2>
+          <p>I am a computer engineer who works on both sides of the hardware/software line. At Zebra Technologies I spent 15 months on machine-vision systems, validating a 150 V lens driver with an oscilloscope and a divider I designed. At the University of Toronto I have written STM32 and FPGA firmware in C, a multithreaded TCP server, a routing engine in C++ and machine-learning models in PyTorch.</p>
+          <p>This page is laid out like a component datasheet, and the figures are live: set a route, fly the bird, push the joystick. Every number can be cross-checked against my resume.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK DIAGRAM ============ -->
+  <section class="sheet" id="block" aria-labelledby="h-block">
+    <h2 id="h-block"><span class="secno">4</span>Functional block diagram</h2>
+    <p class="sectionlede">Five capability blocks, from the bench to the browser. Select a block to light up the work that used it; select a design to jump to it.</p>
+    <figure class="fig fig--wide" id="fig-block">
+      <div class="bd" id="bd">
+        <div class="bd__svg" id="bdSvg"></div>
+        <div class="bd__readout" id="bdReadout" aria-live="polite">
+          <p class="bd__hint">No block selected. Hover, focus or tap a block.</p>
+        </div>
+      </div>
+      <noscript><p class="note">The interactive diagram needs JavaScript. The same information is in the Skills table (section 9).</p></noscript>
+      <figcaption>Figure 4-1. Functional block diagram. Nets connect each block to the work that used it; dashed nets mark a second block used by the same design.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ SPECIFICATIONS ============ -->
+  <section class="sheet" id="specs" aria-labelledby="h-specs">
+    <h2 id="h-specs"><span class="secno">5</span>Specifications</h2>
+    <p class="sectionlede">Measured results from internship and project work. MIN, TYP and MAX follow datasheet convention: &ldquo;30+ FPS&rdquo; is a minimum, &ldquo;under 5 ms&rdquo; is a maximum. Every row links to its source.</p>
+    <div class="tablewrap">
+      <table class="spec" id="specTable">
+        <caption>5.1 Characteristics</caption>
+        <thead>
+          <tr><th scope="col">Parameter</th><th scope="col">Test conditions</th><th scope="col" class="num">Min</th><th scope="col" class="num">Typ</th><th scope="col" class="num">Max</th><th scope="col">Unit</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>
+          <tr class="spec__group"><th colspan="7" scope="colgroup">Validation and test</th></tr>
+          <tr><th scope="row">Output stability, 150 V lens driver</th><td data-l="Conditions">25 °C to 45 °C, MAX14574</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"></td><td class="num" data-l="Max"><b>0.325</b></td><td data-l="Unit">%</td><td data-l="Source"><a href="#app-zebra">6.1 Zebra</a></td></tr>
+          <tr><th scope="row">Measurement fidelity improvement</th><td data-l="Conditions">1:10 divider, 1% resistors, 150 V to 15 V</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>10</b></td><td class="num" data-l="Max"></td><td data-l="Unit">×</td><td data-l="Source"><a href="#app-zebra">6.1 Zebra</a></td></tr>
+          <tr class="spec__group"><th colspan="7" scope="colgroup">Embedded and FPGA</th></tr>
+          <tr><th scope="row">Frame rate, Flappy Bird on FPGA</th><td data-l="Conditions">Nios II, double-buffered VGA</td><td class="num" data-l="Min"><b>30</b></td><td class="num" data-l="Typ"></td><td class="num" data-l="Max"></td><td data-l="Unit">FPS</td><td data-l="Source"><a href="#app-flappy">6.3 Flappy Bird</a></td></tr>
+          <tr><th scope="row">Input latency</th><td data-l="Conditions">Interrupt-driven PS/2 keyboard</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"></td><td class="num" data-l="Max"><b>&lt;5</b></td><td data-l="Unit">ms</td><td data-l="Source"><a href="#app-flappy">6.3 Flappy Bird</a></td></tr>
+          <tr><th scope="row">Motor PWM frequency</th><td data-l="Conditions">STM32, joystick ADC input</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>20</b></td><td class="num" data-l="Max"></td><td data-l="Unit">kHz</td><td data-l="Source"><a href="#app-rccar">6.4 RC car</a></td></tr>
+          <tr><th scope="row">Camera frame rate</th><td data-l="Conditions">OV7670 to ESP32, UART at 2.19 Mbps</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"></td><td class="num" data-l="Max"><b>30</b></td><td data-l="Unit">FPS</td><td data-l="Source"><a href="#app-rccar">6.4 RC car</a></td></tr>
+          <tr class="spec__group"><th colspan="7" scope="colgroup">Systems and algorithms</th></tr>
+          <tr><th scope="row">Travel-time matrix compute time</th><td data-l="Conditions">297 intersections; 39 min before optimization</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>30</b></td><td class="num" data-l="Max"></td><td data-l="Unit">s</td><td data-l="Source"><a href="#app-city">6.2 15-Minute City</a></td></tr>
+          <tr><th scope="row">Single route query</th><td data-l="Conditions">Turn-aware Dijkstra</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>0.1</b></td><td class="num" data-l="Max"></td><td data-l="Unit">s</td><td data-l="Source"><a href="#app-city">6.2 15-Minute City</a></td></tr>
+          <tr><th scope="row">Courier route speed-up</th><td data-l="Conditions">Simulated annealing vs direct delivery, 50 s limit</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>4</b></td><td class="num" data-l="Max"></td><td data-l="Unit">×</td><td data-l="Source"><a href="#app-city">6.2 15-Minute City</a></td></tr>
+          <tr class="spec__group"><th colspan="7" scope="colgroup">Machine learning and data</th></tr>
+          <tr><th scope="row">Classification accuracy</th><td data-l="Conditions">5 disease stages, 38,788 images, ResNet-152</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>82.3</b></td><td class="num" data-l="Max"></td><td data-l="Unit">%</td><td data-l="Source"><a href="#app-dr">6.5 Retinopathy</a></td></tr>
+          <tr><th scope="row">F1, severe and proliferative stages</th><td data-l="Conditions">SVM baseline: 64.8</td><td class="num" data-l="Min"><b>97.8</b></td><td class="num" data-l="Typ"></td><td class="num" data-l="Max"><b>98</b></td><td data-l="Unit">%</td><td data-l="Source"><a href="#app-dr">6.5 Retinopathy</a></td></tr>
+          <tr><th scope="row">Hackathon rank</th><td data-l="Conditions">Individual entry, Ground Truth Hackathon</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>4th</b></td><td class="num" data-l="Max"></td><td data-l="Unit">of 125</td><td data-l="Source"><a href="#more-groundtruth">7 Ground Truth</a></td></tr>
+          <tr><th scope="row">Forecast score, 10 hidden systems</th><td data-l="Conditions">4,000-step trajectories; baseline 0.34</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>0.80</b></td><td class="num" data-l="Max"></td><td data-l="Unit">avg.</td><td data-l="Source"><a href="#more-groundtruth">7 Ground Truth</a></td></tr>
+          <tr class="spec__group"><th colspan="7" scope="colgroup">Full-stack</th></tr>
+          <tr><th scope="row">Funding opportunities ingested</th><td data-l="Conditions">Deduplicated; matched to 53 faculty profiles</td><td class="num" data-l="Min"><b>110</b></td><td class="num" data-l="Typ"></td><td class="num" data-l="Max"></td><td data-l="Unit">items</td><td data-l="Source"><a href="#app-opportune">6.6 Opportune</a></td></tr>
+          <tr><th scope="row">Unit tests, Lead Desk</th><td data-l="Conditions">Built as a 4-hour case study</td><td class="num" data-l="Min"></td><td class="num" data-l="Typ"><b>23</b></td><td class="num" data-l="Max"></td><td data-l="Unit">tests</td><td data-l="Source"><a href="#more-leaddesk">7 Lead Desk</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ TYPICAL APPLICATIONS ============ -->
+  <section class="sheet" id="applications" aria-labelledby="h-apps">
+    <h2 id="h-apps"><span class="secno">6</span>Typical applications</h2>
+    <p class="sectionlede">Seven pieces of work, each with a live figure in place of a screenshot. The figures are JavaScript re-creations written for this page. They are not the original source code and not employer data.</p>
+
+    <!-- 6.1 Zebra -->
+    <article class="app" id="app-zebra" aria-labelledby="h-zebra">
+      <div class="app__text">
+        <p class="app__no">6.1</p>
+        <h3 id="h-zebra">Thermal-drift validation of a 150 V lens driver</h3>
+        <p class="app__meta">Zebra Technologies · Machine Vision Systems Engineer Intern · June 2025 to Aug 2026 · Mississauga, Canada</p>
+        <ul class="chips" aria-label="Tools"><li>Oscilloscope</li><li>MAX14574</li><li>Precision divider</li><li>RMS analysis</li></ul>
+        <ul class="bullets">
+          <li>Engineered a thermal-drift validation methodology for a 150 V MAX14574 camera lens driver, verifying output stability within a <strong>0.325%</strong> tolerance across 25&ndash;45 °C.</li>
+          <li>Designed a precision 1:10 high-voltage divider (1% tolerance resistors) that scaled the 150 V output to 15 V, eliminating probe gain uncertainty and improving measurement fidelity <strong>10×</strong>.</li>
+          <li>Developed an RMS-based drift analysis using oscilloscope math functions, isolating true signal variance from DC offset and tracking stability against a 25 °C baseline.</li>
+        </ul>
+      </div>
+      <figure class="fig" id="fig-drift">
+        <div class="fig__head"><span class="fig__tag">Fig 6-1</span><span class="fig__title">Separating variance from offset</span><span class="fig__badge fig__badge--warn">Simulation · not Zebra data</span></div>
+        <div class="chain" aria-hidden="true">
+          <span class="chain__box">Lens driver<b>150 V</b></span><span class="chain__wire"></span>
+          <span class="chain__box">1:10 divider<b>1% resistors</b></span><span class="chain__wire"></span>
+          <span class="chain__box">Oscilloscope<b>15 V</b></span><span class="chain__wire"></span>
+          <span class="chain__box">RMS math<b>AC vs DC</b></span>
+        </div>
+        <div class="fig__stage fig__stage--scope">
+          <canvas id="driftCanvas" role="img" aria-label="Simulated oscilloscope capture of the divided-down driver output. The readouts below give the same information as text."></canvas>
+        </div>
+        <div class="fig__controls">
+          <label class="ctl ctl--range" for="driftTemp"><span>Temperature</span>
+            <input type="range" id="driftTemp" min="25" max="45" step="1" value="25" aria-describedby="driftOut">
+            <output id="driftTempOut" for="driftTemp" data-sim>25 °C</output>
+          </label>
+          <div class="seg" role="group" aria-label="Coupling">
+            <button type="button" class="seg__btn" data-drift-view="dc" aria-pressed="true">DC coupled</button>
+            <button type="button" class="seg__btn" data-drift-view="ac" aria-pressed="false">Offset removed</button>
+          </div>
+        </div>
+        <dl class="readout" id="driftOut" data-sim>
+          <div><dt>Mean (DC)</dt><dd id="driftMean">&ndash;</dd></div>
+          <div><dt>Total RMS</dt><dd id="driftRms">&ndash;</dd></div>
+          <div><dt>AC RMS</dt><dd id="driftAc">&ndash;</dd></div>
+          <div><dt>Drift vs baseline</dt><dd id="driftPct">&ndash;</dd></div>
+        </dl>
+        <figcaption>Figure 6-1. <strong>Illustrative simulation, not Zebra data.</strong> A synthetic waveform generated in your browser shows the idea: total RMS is dominated by the DC level, so AC RMS = &radic;(RMS&sup2; &minus; mean&sup2;) is tracked separately from the offset. The dashed band marks the real &plusmn;0.325% tolerance; every other value here is made up.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 6.2 15-Minute City -->
+    <article class="app" id="app-city" aria-labelledby="h-city">
+      <div class="app__text">
+        <p class="app__no">6.2</p>
+        <h3 id="h-city">15-Minute City</h3>
+        <p class="app__meta">ECE297 course project · 3-person team</p>
+        <ul class="chips" aria-label="Stack"><li>C++</li><li>EZGL/GTK</li><li>Git</li><li>Valgrind</li><li>gdb</li></ul>
+        <ul class="bullets">
+          <li>Built an interactive C++ map app on OpenStreetMap data with autocomplete search, night mode and live OpenWeatherMap weather; scored 75.5 on the System Usability Scale (industry average 74.8).</li>
+          <li>Solved a multi-depot pickup and drop-off courier routing problem (a traveling-salesman variant) with greedy construction and simulated annealing, producing routes <strong>4×</strong> faster than direct delivery within a 50 s limit.</li>
+          <li>Cut travel-time matrix computation for 297 intersections from <strong>39 minutes to 30 seconds</strong> and returned single turn-aware Dijkstra routes in about 0.1 s, verified with unit tests, Valgrind and gdb.</li>
+        </ul>
+        <p class="app__links"><span class="nolink">Source not published (course policy)</span></p>
+      </div>
+      <figure class="fig" id="fig-dijkstra">
+        <div class="fig__head"><span class="fig__tag">Fig 6-2</span><span class="fig__title">Turn-aware Dijkstra on a street grid</span><span class="fig__badge">Live</span></div>
+        <div class="fig__stage fig__stage--map">
+          <canvas id="djCanvas" tabindex="0" role="application" aria-label="Street grid. Arrow keys move the cursor between intersections. Press S to set the start, E to set the end, Enter to run the search." aria-describedby="djStatus"></canvas>
+        </div>
+        <div class="fig__controls">
+          <button type="button" class="btn btn--sm btn--solid" id="djRun">Run</button>
+          <button type="button" class="btn btn--sm" id="djStep">Step</button>
+          <button type="button" class="btn btn--sm" id="djNew">New map</button>
+          <label class="ctl ctl--check"><input type="checkbox" id="djTurns" checked><span>Turn penalties</span></label>
+        </div>
+        <p class="fig__status" id="djStatus" role="status" data-sim>Click or tap an intersection to set the start.</p>
+        <figcaption>Figure 6-2. Dijkstra expanding over a synthetic street grid; thick streets are faster. With turn penalties on, the search state is (intersection, heading) and each turn costs extra time, so routes straighten out. Written in JavaScript for this page; the project itself is C++ on OpenStreetMap data.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 6.3 Flappy Bird -->
+    <article class="app" id="app-flappy" aria-labelledby="h-flappy">
+      <div class="app__text">
+        <p class="app__no">6.3</p>
+        <h3 id="h-flappy">Flappy Bird on FPGA</h3>
+        <p class="app__meta">ECE243 course project · 2-person team</p>
+        <ul class="chips" aria-label="Stack"><li>C</li><li>Nios II</li><li>DE1-SoC (Cyclone V)</li><li>VGA</li><li>PS/2 interrupts</li></ul>
+        <ul class="bullets">
+          <li>Built a real-time arcade game in C on a Nios II soft processor, writing the bird rendering, projectile-motion animation, wall-bounce logic and live score output on the HEX displays.</li>
+          <li>Implemented double-buffered VGA rendering synced to vertical refresh and an interrupt-driven PS/2 keyboard handler, sustaining <strong>30+ FPS</strong> with input latency <strong>under 5 ms</strong>.</li>
+        </ul>
+        <p class="app__links"><a href="https://github.com/errban/ECE243-project" target="_blank" rel="noopener">Team repository on GitHub</a></p>
+      </div>
+      <figure class="fig" id="fig-flappy">
+        <div class="fig__head"><span class="fig__tag">Fig 6-3</span><span class="fig__title">Playable re-creation</span><span class="fig__badge">Live</span></div>
+        <div class="fig__stage fig__stage--vga">
+          <canvas id="fbCanvas" tabindex="0" role="application" aria-label="Flappy Bird game, drawn at 160 by 120 pixels. Press Space, the up arrow or tap to flap. Press P to pause." aria-describedby="fbStatus"></canvas>
+        </div>
+        <div class="hexrow">
+          <span class="hexrow__label">HEX5&ndash;0</span>
+          <div class="hex" id="fbHex" role="img" aria-label="Seven-segment score display"></div>
+          <div class="hexrow__btns">
+            <button type="button" class="btn btn--sm btn--solid" id="fbFlap">Flap</button>
+            <button type="button" class="btn btn--sm" id="fbPause" aria-pressed="false">Pause</button>
+            <button type="button" class="btn btn--sm" id="fbReset">Reset</button>
+          </div>
+        </div>
+        <p class="fig__status" id="fbStatus" role="status" data-sim>Ready. Press Space or tap the screen to start.</p>
+        <figcaption>Figure 6-3. A browser re-creation in JavaScript, drawn into a 160 by 120 pixel buffer and scaled up without smoothing, with the score on a seven-segment display as on the DE1-SoC board. The original is C on a Nios II soft processor.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 6.4 RC car -->
+    <article class="app" id="app-rccar" aria-labelledby="h-rccar">
+      <div class="app__text">
+        <p class="app__no">6.4</p>
+        <h3 id="h-rccar">Wi-Fi Controlled FPV RC Car</h3>
+        <p class="app__meta">ECE342 course project · 3-person team</p>
+        <ul class="chips" aria-label="Stack"><li>C</li><li>STM32 NUCLEO-F446ZE</li><li>ESP32</li><li>ESP8266</li><li>OV7670</li><li>UART</li><li>Python</li></ul>
+        <ul class="bullets">
+          <li>Co-developed a Wi-Fi controlled car using two STM32 NUCLEO-F446ZE boards, with joystick ADC input driving <strong>20 kHz PWM</strong> motor control and commands relayed over UART to ESP8266 modules.</li>
+          <li>Owned the camera subsystem: captured OV7670 frames on the STM32 at up to 30 FPS and sent them over UART, with a Python script to display received frames.</li>
+          <li>Traced a streaming bottleneck to the ESP8266&rsquo;s ~50 KB of RAM, which overflowed even with grayscale truncation and RLE compression, and began migrating the design to an ESP32 (520 KB RAM).</li>
+        </ul>
+        <p class="app__links"><a href="https://github.com/Sadra-Sh/ECE342-Project" target="_blank" rel="noopener">Team repository on GitHub</a></p>
+      </div>
+      <figure class="fig" id="fig-pwm">
+        <div class="fig__head"><span class="fig__tag">Fig 6-4</span><span class="fig__title">Joystick ADC to 20 kHz PWM</span><span class="fig__badge">Live</span></div>
+        <div class="pwm">
+          <div class="pwm__stickwrap">
+            <div class="stick" id="pwmStick" tabindex="0" role="application" aria-label="Joystick. Arrow keys move the stick. Press Space or Home to re-centre." aria-describedby="pwmOut">
+              <span class="stick__cross" aria-hidden="true"></span>
+              <span class="stick__knob" id="pwmKnob" aria-hidden="true"></span>
+            </div>
+            <button type="button" class="btn btn--sm" id="pwmCenter">Centre</button>
+          </div>
+          <div class="fig__stage fig__stage--pwm">
+            <canvas id="pwmCanvas" role="img" aria-label="Two pulse-width-modulated waveforms at 20 kilohertz, one per motor. The readouts below give the duty cycles as text."></canvas>
+          </div>
+        </div>
+        <dl class="readout" id="pwmOut" aria-live="polite" data-sim>
+          <div><dt>ADC X / Y</dt><dd id="pwmAdc">&ndash;</dd></div>
+          <div><dt>Left motor</dt><dd id="pwmL">&ndash;</dd></div>
+          <div><dt>Right motor</dt><dd id="pwmR">&ndash;</dd></div>
+          <div><dt>PWM period</dt><dd>50 µs</dd></div>
+        </dl>
+        <figcaption>Figure 6-4. Drag the stick or use the arrow keys. The 20 kHz carrier (50 µs period) is the real figure from the project; the 12-bit ADC scale and the steering mix are assumptions made for this demo.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 6.5 Diabetic retinopathy -->
+    <article class="app" id="app-dr" aria-labelledby="h-dr">
+      <div class="app__text">
+        <p class="app__no">6.5</p>
+        <h3 id="h-dr">Diabetic Retinopathy Neural Network</h3>
+        <p class="app__meta">APS360 course project · 4-person team</p>
+        <ul class="chips" aria-label="Stack"><li>Python</li><li>PyTorch</li><li>ResNet-152</li><li>scikit-learn</li><li>Google Colab</li></ul>
+        <ul class="bullets">
+          <li>Trained a PyTorch classifier on 38,788 retinal images using a pretrained ResNet-152 backbone and a custom fully connected head, reaching <strong>82.3%</strong> overall accuracy across five disease stages.</li>
+          <li>Achieved <strong>97.8%</strong> and <strong>98%</strong> F1 on the severe and proliferative stages, well above an SVM baseline at 64.8% F1, after rebalancing a 71%-majority class through duplication and targeted augmentation.</li>
+        </ul>
+        <p class="app__links"><a href="https://github.com/UltimateForce21/DiabeticRetinopathyCNN" target="_blank" rel="noopener">Team repository on GitHub</a></p>
+      </div>
+      <figure class="fig" id="fig-dr">
+        <div class="fig__head"><span class="fig__tag">Fig 6-5</span><span class="fig__title">Reported results by disease stage</span><span class="fig__badge">Real numbers</span></div>
+        <div class="dr">
+          <div class="dr__hero">
+            <p class="dr__big">82.3<span>%</span></p>
+            <p class="dr__biglabel">overall accuracy, five stages</p>
+          </div>
+          <div class="dr__chart" id="drChart">
+            <p class="dr__axis-title">F1 score by stage (%)</p>
+            <div class="dr__rows" role="list">
+              <div class="dr__row dr__row--na" role="listitem"><span class="dr__name">No DR</span><span class="dr__track"></span><span class="dr__val">&ndash;</span></div>
+              <div class="dr__row dr__row--na" role="listitem"><span class="dr__name">Mild</span><span class="dr__track"></span><span class="dr__val">&ndash;</span></div>
+              <div class="dr__row dr__row--na" role="listitem"><span class="dr__name">Moderate</span><span class="dr__track"></span><span class="dr__val">&ndash;</span></div>
+              <div class="dr__row" role="listitem" tabindex="0" data-tip="Severe stage: F1 97.8% with the ResNet-152 model. The SVM baseline scored 64.8% F1."><span class="dr__name">Severe</span><span class="dr__track"><span class="dr__bar" style="--v:97.8"></span></span><span class="dr__val">97.8</span></div>
+              <div class="dr__row" role="listitem" tabindex="0" data-tip="Proliferative stage: F1 98% with the ResNet-152 model. The SVM baseline scored 64.8% F1."><span class="dr__name">Proliferative</span><span class="dr__track"><span class="dr__bar" style="--v:98"></span></span><span class="dr__val">98</span></div>
+            </div>
+            <div class="dr__baseline" id="drBaseline" style="--v:64.8"><span>SVM baseline 64.8</span></div>
+            <div class="dr__scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+          </div>
+          <div class="dr__balance">
+            <p class="dr__axis-title">Class balance before rebalancing</p>
+            <div class="dr__stack" role="img" aria-label="Before rebalancing, one class made up 71% of the images."><span class="dr__maj" style="--v:71">majority class 71%</span><span class="dr__rest">other stages</span></div>
+          </div>
+        </div>
+        <div class="fig__controls">
+          <label class="ctl ctl--check"><input type="checkbox" id="drBase" checked><span>Show SVM baseline</span></label>
+        </div>
+        <p class="fig__status" id="drTip" role="status">Hover or focus a bar for detail. Stages marked &ndash; have no figure stated on my resume, so none is drawn.</p>
+        <details class="fig__table">
+          <summary>Data table</summary>
+          <table class="spec spec--plain"><thead><tr><th scope="col">Metric</th><th scope="col" class="num">Value</th></tr></thead><tbody>
+            <tr><th scope="row">Overall accuracy, five stages</th><td class="num">82.3%</td></tr>
+            <tr><th scope="row">F1, severe stage</th><td class="num">97.8%</td></tr>
+            <tr><th scope="row">F1, proliferative stage</th><td class="num">98%</td></tr>
+            <tr><th scope="row">F1, SVM baseline</th><td class="num">64.8%</td></tr>
+            <tr><th scope="row">Training images</th><td class="num">38,788</td></tr>
+            <tr><th scope="row">Majority class share before rebalancing</th><td class="num">71%</td></tr>
+          </tbody></table>
+        </details>
+        <figcaption>Figure 6-5. Only figures stated on my resume are plotted. Nothing is interpolated for the other three stages.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 6.6 Opportune -->
+    <article class="app" id="app-opportune" aria-labelledby="h-opp">
+      <div class="app__text">
+        <p class="app__no">6.6</p>
+        <h3 id="h-opp">Opportune: Research Opportunity Recommendation System</h3>
+        <p class="app__meta">ECE496 capstone design project · 4-person team · Sep 2026 to present</p>
+        <ul class="chips" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>scikit-learn</li><li>SQLModel</li><li>React</li><li>TypeScript</li></ul>
+        <ul class="bullets">
+          <li>A full-stack recommendation platform in FastAPI and React/TypeScript that matches 53 UofT faculty to funding opportunities, with REST endpoints for personalized feeds and interest feedback.</li>
+          <li>ETL pipelines scrape NSERC listings and parse unstructured RSS newsletters with BeautifulSoup, loading 110+ deduplicated opportunities into a SQLModel database.</li>
+          <li>A TF-IDF recommender in scikit-learn uses weighted cosine similarity over research profiles enriched via the OpenAlex API, with similarity thresholds and fuzzy de-duplication to filter weak matches.</li>
+          <li><strong>My commits:</strong> API endpoint tests, deadline types and funding amounts on opportunity cards, frontend polish, the first email digest and the MVP demo script.</li>
+        </ul>
+        <p class="app__links"><span class="nolink">Private repository</span></p>
+      </div>
+      <figure class="fig" id="fig-tfidf">
+        <div class="fig__head"><span class="fig__tag">Fig 6-6</span><span class="fig__title">TF-IDF matching, in miniature</span><span class="fig__badge fig__badge--warn">Invented sample text</span></div>
+        <div class="tfidf">
+          <label class="tfidf__label" for="tfQuery">Research interests</label>
+          <input class="tfidf__input" id="tfQuery" type="text" autocomplete="off" spellcheck="false" value="embedded wireless sensors for health monitoring" aria-describedby="tfStatus">
+          <div class="tfidf__presets" role="group" aria-label="Example interests">
+            <button type="button" class="chipbtn" data-tf="deep learning for medical imaging">medical imaging</button>
+            <button type="button" class="chipbtn" data-tf="shortest path routing on city maps">city routing</button>
+            <button type="button" class="chipbtn" data-tf="FPGA acceleration for machine vision cameras">machine vision</button>
+            <button type="button" class="chipbtn" data-tf="data pipelines and recommendation systems">data systems</button>
+          </div>
+          <label class="ctl ctl--range" for="tfThresh"><span>Similarity threshold</span>
+            <input type="range" id="tfThresh" min="0" max="0.5" step="0.01" value="0.10">
+            <output id="tfThreshOut" for="tfThresh" data-sim>0.10</output>
+          </label>
+          <ol class="tfidf__list" id="tfList" data-sim></ol>
+        </div>
+        <p class="fig__status" id="tfStatus" role="status" data-sim></p>
+        <figcaption>Figure 6-6. A small TF-IDF and cosine-similarity ranker running in your browser. <strong>The six opportunities are invented sample text</strong>, not real funding programs and not project data. The capstone does this in scikit-learn over real profiles.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 6.7 Text conferencing -->
+    <article class="app" id="app-conf" aria-labelledby="h-conf">
+      <div class="app__text">
+        <p class="app__no">6.7</p>
+        <h3 id="h-conf">Multithreaded Text Conferencing System</h3>
+        <p class="app__meta">Course lab project · 2-person team</p>
+        <ul class="chips" aria-label="Stack"><li>C</li><li>TCP sockets</li><li>Pthreads</li><li>Linux</li><li>gdb</li></ul>
+        <ul class="bullets">
+          <li>Built a client-server conferencing system in C with a multithreaded server handling concurrent clients, session creation and joining, and message multicasting over UNIX TCP sockets.</li>
+          <li>Designed a custom application-layer protocol with typed control packets and ACK/NAK responses, plus persistent user registration and private messaging between clients.</li>
+          <li>Handled simultaneous user input and incoming messages on the client with a dedicated receive thread; built and debugged entirely on Linux with gdb and shell scripts.</li>
+        </ul>
+        <p class="app__links"><a href="https://github.com/AbubakerJassim/Text-Conferencing" target="_blank" rel="noopener">Source on GitHub</a></p>
+      </div>
+      <figure class="fig" id="fig-proto">
+        <div class="fig__head"><span class="fig__tag">Fig 6-7</span><span class="fig__title">Control packets and ACK/NAK</span><span class="fig__badge">Live</span></div>
+        <div class="proto">
+          <div class="proto__who seg" role="group" aria-label="Act as client">
+            <button type="button" class="seg__btn" data-proto-who="alice" aria-pressed="true">Act as alice</button>
+            <button type="button" class="seg__btn" data-proto-who="bob" aria-pressed="false">Act as bob</button>
+          </div>
+          <div class="proto__actions" role="group" aria-label="Client commands">
+            <button type="button" class="btn btn--sm" data-proto="login">/login</button>
+            <button type="button" class="btn btn--sm" data-proto="badlogin">/login (bad password)</button>
+            <button type="button" class="btn btn--sm" data-proto="create">/createsession lab</button>
+            <button type="button" class="btn btn--sm" data-proto="join">/joinsession lab</button>
+            <button type="button" class="btn btn--sm" data-proto="msg">send text</button>
+            <button type="button" class="btn btn--sm" data-proto="list">/list</button>
+            <button type="button" class="btn btn--sm" data-proto="leave">/leavesession</button>
+            <button type="button" class="btn btn--sm" data-proto="reset">Reset</button>
+          </div>
+          <div class="proto__diagram" id="protoDiagram" role="img" aria-label="Sequence diagram of packets between alice, the server and bob. The log below lists every packet as text."></div>
+          <div class="proto__log" id="protoLog" role="log" aria-live="polite" aria-label="Packet log" data-sim></div>
+        </div>
+        <figcaption>Figure 6-7. A protocol simulator in JavaScript. Packet names follow the course lab&rsquo;s control-packet table; the real system is C over TCP sockets.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- ============ ADDITIONAL DESIGNS ============ -->
+  <section class="sheet" id="more" aria-labelledby="h-more">
+    <h2 id="h-more"><span class="secno">7</span>Additional designs</h2>
+    <div class="more">
+      <article class="more__item" id="more-groundtruth">
+        <h3>Ground Truth Hackathon <span class="more__sub">InstaLILY × Google DeepMind · individual</span></h3>
+        <ul class="chips" aria-label="Stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>Gemma</li></ul>
+        <p>Ranked <strong>4th of 125</strong> participants in an individual challenge to forecast 4,000-step trajectories of ten hidden black-box simulators, averaging a score of 0.80 across all 10 systems against a 0.34 baseline. Designed experiments under a 2,000-step budget per system and replaced a generic fading-memory model with fitted simulators that track hidden state such as queues and immune populations, lifting the epidemic score from 0.51 to 0.71. Used Gemma through the Google GenAI API to propose hypotheses and experiment plans, and tested model changes on held-out forecasts.</p>
+      </article>
+      <article class="more__item" id="more-leaddesk">
+        <h3>Lead Desk <span class="more__sub">individual · 4-hour case study</span></h3>
+        <ul class="chips" aria-label="Stack"><li>Python</li><li>Playwright</li><li>SQLite</li><li>OpenAI API</li><li>Streamlit</li></ul>
+        <p>An end-to-end sales-lead pipeline: Playwright scrapes contractors from a JavaScript-rendered directory, a rule-based 0&ndash;100 score ranks them, and a Streamlit app serves reps a call list. A job queue lets workers claim ZIP-code territories atomically, retry failures with backoff and requeue jobs from crashed workers. Call briefs come from the OpenAI API, cached by a fingerprint of the input facts and checked by a grounding step that flags unsupported numbers; 23 unit tests cover the pipeline.</p>
+      </article>
+      <article class="more__item" id="more-camera">
+        <h3>Camera <span class="more__sub">STM32 + OV7670</span></h3>
+        <ul class="chips" aria-label="Stack"><li>C</li><li>STM32</li><li>DCMI</li><li>DMA</li><li>I2C/SCCB</li></ul>
+        <p>Interfaced an OV7670 camera with an STM32 Nucleo board over DCMI, automating image capture and video recording. An interrupt-driven DMA system buffers DCMI frames to reduce CPU usage; a hardware timer in PWM mode generates the camera&rsquo;s 8 MHz clock, and custom I2C functions configure the OV7670 over SCCB.</p>
+      </article>
+      <article class="more__item" id="more-bank">
+        <h3>Bank Account Simulator <span class="more__sub">FPGA</span></h3>
+        <ul class="chips" aria-label="Stack"><li>Verilog</li><li>ModelSim</li><li>DE1-SoC (Cyclone V)</li></ul>
+        <p>A digital banking system in Verilog with PS/2 keyboard input and real-time graphical output on a VGA display, built around an FSM that structures all state transitions. ModelSim testbenches verified functional correctness before deployment to the FPGA.</p>
+      </article>
+      <article class="more__item" id="more-libwut">
+        <h3>User-Level Thread Library <span class="more__sub">libwut · ECE344</span></h3>
+        <ul class="chips" aria-label="Stack"><li>C</li><li>ucontext</li><li>FIFO scheduling</li></ul>
+        <p>A user-level threading library in C built on ucontext, with FIFO scheduling.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ REVISION HISTORY ============ -->
+  <section class="sheet" id="history" aria-labelledby="h-history">
+    <h2 id="h-history"><span class="secno">8</span>Revision history</h2>
+    <p class="sectionlede">Experience and education, newest first.</p>
+    <ol class="rev">
+      <li class="rev__row rev__row--planned">
+        <div class="rev__id"><span class="rev__letter">Rel</span><span class="rev__date">May 2027</span></div>
+        <div class="rev__body">
+          <h3>Release: graduation</h3>
+          <p class="rev__org">B.A.Sc. in Computer Engineering, Minor in Artificial Intelligence Engineering + PEY Co-op · University of Toronto</p>
+        </div>
+      </li>
+      <li class="rev__row">
+        <div class="rev__id"><span class="rev__letter">D</span><span class="rev__date">Sep 2026 &ndash; present</span></div>
+        <div class="rev__body">
+          <h3>Final year and capstone</h3>
+          <p class="rev__org">University of Toronto · Toronto, ON</p>
+          <ul class="bullets">
+            <li>Capstone design project <a href="#app-opportune">Opportune</a>, a research-funding recommender built by a 4-person team.</li>
+            <li>Fall 2026 courses: Digital Electronics, Introduction to Artificial Intelligence, Terrestrial Energy Systems.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="rev__row">
+        <div class="rev__id"><span class="rev__letter">C</span><span class="rev__date">June 2025 &ndash; Aug 2026</span></div>
+        <div class="rev__body">
+          <h3>Machine Vision Systems Engineer Intern</h3>
+          <p class="rev__org">Zebra Technologies · Mississauga, Canada · 15-month PEY Co-op</p>
+          <ul class="bullets">
+            <li class="print-dup">Engineered a thermal-drift validation methodology for a 150 V MAX14574 camera lens driver, verifying output stability within a 0.325% tolerance across 25&ndash;45 °C. <a href="#app-zebra">See 6.1</a>.</li>
+            <li class="print-dup">Designed a precision 1:10 high-voltage divider (1% tolerance resistors) that improved measurement fidelity 10×.</li>
+            <li class="print-dup">Developed an RMS-based data analysis method to isolate true signal variance from DC offset, documenting findings and communicating results to the engineering team.</li>
+            <li>Configured WAN/LAN routers for dynamic IP provisioning of fixed industrial scanners, ensuring reliable network connectivity and device detection within Aurora Focus.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="rev__row">
+        <div class="rev__id"><span class="rev__letter">B</span><span class="rev__date">May 2023 &ndash; Aug 2023</span></div>
+        <div class="rev__body">
+          <h3>Electrical Engineering Intern</h3>
+          <p class="rev__org">Prince Mohammad Bin Fahd University · Dhahran, KSA</p>
+          <ul class="bullets">
+            <li>Performed circuit validation and functional testing of embedded systems using oscilloscopes and multimeters, ensuring device reliability before integration.</li>
+            <li>Collaborated cross-functionally with engineers on system-level integration and validation cycles, communicating progress across an interdisciplinary, international team.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="rev__row">
+        <div class="rev__id"><span class="rev__letter">A</span><span class="rev__date">Aug 2022</span></div>
+        <div class="rev__body">
+          <h3>Initial release: started Computer Engineering</h3>
+          <p class="rev__org">University of Toronto · Toronto, ON · Aug 2022 &ndash; May 2027</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ SKILLS / SUPPORT ============ -->
+  <section class="sheet" id="support" aria-labelledby="h-support">
+    <h2 id="h-support"><span class="secno">9</span>Device support</h2>
+    <div class="tablewrap">
+      <table class="spec spec--kv">
+        <caption>9.1 Skills</caption>
+        <tbody>
+          <tr><th scope="row">Languages</th><td>C, C++, Python, TypeScript, SQL, Verilog, Assembly (Nios II), MATLAB, HTML/CSS</td></tr>
+          <tr><th scope="row">Embedded and FPGA</th><td>STM32, ESP32/ESP8266, FPGA (DE1-SoC), UART, I2C/SCCB, PWM, ADC, DMA, interrupts, STM32CubeMX, Quartus Prime, ModelSim</td></tr>
+          <tr><th scope="row">Lab</th><td>Oscilloscope, multimeter, AC/DC supplies, LTspice, Multisim</td></tr>
+          <tr><th scope="row">ML and data</th><td>PyTorch, scikit-learn, NumPy, SciPy, Pandas, Matplotlib, OpenAI API, Gemma (Google GenAI API)</td></tr>
+          <tr><th scope="row">Web and backend</th><td>FastAPI, React, REST APIs, SQLModel, SQLite, Playwright, Streamlit, BeautifulSoup</td></tr>
+          <tr><th scope="row">Tools and cloud</th><td>Git, GitLab, Linux/UNIX, gdb, Valgrind, Docker, AWS (Lambda, S3, DynamoDB, Glue, Athena, QuickSight), Jira, Confluence, VS Code, Google Colab</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap">
+      <table class="spec spec--kv">
+        <caption>9.2 Coursework, University of Toronto</caption>
+        <tbody>
+          <tr><th scope="row">Hardware</th><td>Digital Systems, Computer Organization, Computer Hardware, Digital Electronics, Introductory Electronics, Circuit Analysis, Signals &amp; Systems, Intro to Control Systems</td></tr>
+          <tr><th scope="row">Software</th><td>Algorithms &amp; Data Structures, Operating Systems, Computer Networks I, Software Design &amp; Communication, Programming Fundamentals</td></tr>
+          <tr><th scope="row">AI and math</th><td>Applied Fundamentals of Deep Learning, Introduction to Artificial Intelligence, Probability &amp; Applications, Linear Algebra, Advanced Engineering Mathematics</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ ORDERING / CONTACT ============ -->
+  <section class="sheet" id="ordering" aria-labelledby="h-ordering">
+    <h2 id="h-ordering"><span class="secno">10</span>Ordering information</h2>
+    <div class="order">
+      <div class="order__contact">
+        <p class="order__kicker">To place an order, write to</p>
+        <p class="order__email"><a href="mailto:a.jassim@mail.utoronto.ca">a.jassim@<wbr>mail.utoronto.ca</a></p>
+        <ul class="cta" aria-label="Contact links">
+          <li><a class="btn btn--solid" href="mailto:a.jassim@mail.utoronto.ca">Email me</a></li>
+          <li><a class="btn" href="https://www.linkedin.com/in/abubaker-jassim/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="btn" href="https://github.com/AbubakerJassim" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="btn" href="assets/Abubaker_Jassim_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+        </ul>
+      </div>
+      <div class="tablewrap">
+        <table class="spec" id="orderTable">
+          <caption>10.1 Orderable options</caption>
+          <thead><tr><th scope="col">Part number</th><th scope="col">Role type</th><th scope="col">Availability</th><th scope="col">Function</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">AJ-2027-FT</th><td data-l="Role type">New-grad, full-time</td><td data-l="Availability">Start May to September 2027</td><td data-l="Function">Embedded and hardware, software, machine learning</td></tr>
+            <tr><th scope="row">AJ-2027-SI</th><td data-l="Role type">Summer 2027 internship</td><td data-l="Availability">Start May 2027</td><td data-l="Function">Embedded and hardware, software, machine learning</td></tr>
+          </tbody>
+        </table>
+        <table class="spec spec--kv">
+          <caption>10.2 Recommended operating conditions</caption>
+          <tbody>
+            <tr><th scope="row">Location</th><td>Toronto, ON, Canada. Open to relocation.</td></tr>
+            <tr><th scope="row">Work authorization</th><td>Authorized to work in Canada.</td></tr>
+            <tr><th scope="row">Work arrangement</th><td>On-site or hybrid.</td></tr>
+            <tr><th scope="row">Graduation</th><td>May 2027, B.A.Sc. in Computer Engineering, University of Toronto.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="colophon__inner">
+    <p><strong>Important notice.</strong> The interactive figures are illustrative re-creations written in JavaScript for this page. They are not employer data and not the original project source. Numbers in the text and tables are taken from my resume and project records.</p>
+    <p>Static HTML, CSS and JavaScript. No frameworks, trackers or third-party requests. Typeset in IBM Plex (SIL Open Font License). Press <kbd>/</kbd> for the console.</p>
+    <p class="colophon__line"><span>AJ-2027</span><span>Rev D</span><span>&copy; 2026 Abubaker Jassim</span><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<!-- ============ CONSOLE (command palette) ============ -->
+<dialog class="term" id="term" aria-labelledby="termTitle">
+  <div class="term__bar">
+    <h2 class="term__title" id="termTitle">AJ-2027 console</h2>
+    <button type="button" class="term__close" id="termClose" aria-label="Close console">Esc</button>
+  </div>
+  <div class="term__log" id="termLog" role="log" aria-live="polite" aria-label="Console output" tabindex="0"></div>
+  <div class="term__chips" role="group" aria-label="Quick commands">
+    <button type="button" class="chipbtn" data-cmd="help">help</button>
+    <button type="button" class="chipbtn" data-cmd="projects">projects</button>
+    <button type="button" class="chipbtn" data-cmd="skills">skills</button>
+    <button type="button" class="chipbtn" data-cmd="resume">resume</button>
+    <button type="button" class="chipbtn" data-cmd="contact">contact</button>
+    <button type="button" class="chipbtn" data-cmd="theme">theme</button>
+  </div>
+  <form class="term__form" id="termForm" autocomplete="off">
+    <label class="term__prompt" for="termInput">guest@aj-2027:~$</label>
+    <input class="term__input" id="termInput" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="termHint">
+  </form>
+  <p class="term__hint" id="termHint">Enter runs a command. Tab completes. Up and Down recall history. Esc closes.</p>
+</dialog>
+
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/scope.js" defer></script>
+<script src="assets/js/blockdiagram.js" defer></script>
+<script src="assets/js/fig-drift.js" defer></script>
+<script src="assets/js/fig-dijkstra.js" defer></script>
+<script src="assets/js/fig-flappy.js" defer></script>
+<script src="assets/js/fig-pwm.js" defer></script>
+<script src="assets/js/fig-data.js" defer></script>
+<script src="assets/js/fig-proto.js" defer></script>
+<script src="assets/js/console.js" defer></script>
+</body>
+</html>
